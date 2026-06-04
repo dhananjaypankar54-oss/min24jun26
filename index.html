@@ -1,0 +1,104 @@
+<html>
+    <head>
+        <title>
+            Min of 2 App
+        </title>
+
+        <style>
+            * {
+                font-size:40px;
+                text-align:center;
+            }
+
+            body {
+                background-color: lavender;
+            }
+
+            h1 {
+                background-color: black;
+                color: white;
+                width:40%;
+                margin:auto;
+                padding:1%;
+                border-radius:40px;
+            }
+        </style>
+
+        <script>
+            function find(event)
+            {
+                event.preventDefault();
+
+                let num1 = document.getElementById("id_num1");
+                let num2 = document.getElementById("id_num2");
+                let msg = document.getElementById("id_msg");
+
+                if (num1.value == "")
+                {
+                    alert("please enter first number");
+                    msg.textContent = "";
+                    num1.focus();
+                    return;
+                }
+
+                if (num2.value == "")
+                {
+                    alert("please enter second number");
+                    msg.textContent = "";
+                    num2.focus();
+                    return;
+                }
+
+                let n1 = parseFloat(num1.value);
+                let n2 = parseFloat(num2.value);
+                let action = document.activeElement.value;
+
+                if (action == "M1")
+                {
+                    let res = n1 < n2 ? n1 : n2;
+                    let ans = "min using method 1 = " + res;
+                    msg.textContent = ans;
+                }
+                else if (action == "M2")
+                {
+                    let res = 0;
+
+                    if (n1 < n2)
+                        res = n1;
+                    else
+                        res = n2;
+
+                    let ans = "min using method 2 = " + res;
+                    msg.textContent = ans;
+                }
+                else if (action == "M3")
+                {
+                    let res = Math.min(n1, n2);
+                    let ans = "min using method 3 = " + res;
+                    msg.textContent = ans;
+                }
+            }
+        </script>
+    </head>
+
+    <body>
+        <h1> Min of 2 App </h1>
+        <br/>
+
+        <form onsubmit="find(event)">
+            <input type="number" step="any" id="id_num1"
+                   placeholder="Enter First Number" />
+            <br/><br/>
+
+            <input type="number" step="any" id="id_num2"
+                   placeholder="Enter Second Number" />
+            <br/><br/>
+
+            <input type="submit" value="M1" />
+            <input type="submit" value="M2" />
+            <input type="submit" value="M3" />
+        </form>
+
+        <h2 id="id_msg"></h2>
+    </body>
+</html>
